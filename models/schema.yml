@@ -1,0 +1,18 @@
+version: 2
+
+sources:
+  - name: raw
+    database: USER_DB_JELLYFISH
+    schema: DBT_JELLYFISH
+    tables:
+      - name: user_sessions
+      - name: session_events
+
+models:
+  - name: session_summary
+    description: "Output model summarising session details and duration"
+    columns:
+      - name: sessionId
+        tests:
+          - not_null
+          - unique
